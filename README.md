@@ -1,6 +1,6 @@
-# BOCETIN DIGITAL WIDGET
+# BOCETIN DIGITAL
 
-Plataforma web para crear widgets interactivos (Raspa Raspa, Heart Locket y Countdown) y pegarlos en invitaciones digitales de Canva.
+Sitio completo de Bocetin Digital: inicio, tienda de productos digitales, widgets y panel de administración. Incluye BOCETIN DIGITAL WIDGET, la plataforma para crear widgets interactivos (Raspa Raspa, Heart Locket y Countdown) y pegarlos en invitaciones digitales de Canva.
 
 - **Next.js 16 + React 19 + TypeScript + Tailwind CSS 4**
 - **HTML Canvas** para el raspado real (mouse y táctil)
@@ -14,6 +14,13 @@ Sin variables de Supabase la app funciona en **modo local** (todo se guarda en e
 
 ```
 src/app/(site)/        Inicio, Todos los widgets, Mis widgets, Ayuda para Canva, Entrar, Editor
+src/app/(site)/productos  Tienda y ficha de cada producto
+src/app/(site)/admin      Panel: productos, precios, enlaces de pago, archivos, textos y contacto
+src/app/(site)/cursos     Cursos (productos de tipo "clase")
+src/proxy.ts              Contraseña para crear y editar widgets (/w/… y /api/oembed quedan abiertos)
+src/lib/site.ts           Catálogo y textos iniciales
+src/lib/siteStore.ts      Datos del panel (Supabase o modo local)
+supabase/sitio.sql        Productos, textos, archivos privados y permisos de administración
 src/app/w/[id]/        Página pública del widget (solo el widget, apta para iframes)
 src/app/api/oembed/    Punto oEmbed para Iframely / Canva
 src/widgets/scratch/   Raspa Raspa (canvas, 12 metales, 6 texturas)
@@ -30,6 +37,7 @@ preview/               Compilación de vista previa en una sola página (npm run
 ### 1. Supabase
 1. Crea una cuenta en https://supabase.com y un proyecto nuevo (región São Paulo o la más cercana).
 2. Abre **SQL Editor → New query**, pega todo `supabase/schema.sql` y pulsa **Run**.
+   Después haz lo mismo con `supabase/sitio.sql`. Su último paso te da permiso de administración: crea tu cuenta en la web, pon tu correo en esas líneas y ejecútalas.
 3. En **Authentication → Sign In / Providers → Email** deja activado el correo. (Opcional: desactiva “Confirm email” para pruebas rápidas.)
 4. En **Project Settings → API** copia **Project URL** y la clave **anon public**.
 

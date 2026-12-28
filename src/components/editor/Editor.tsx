@@ -152,7 +152,8 @@ export default function Editor({ type: initialType, id }: { type: WidgetType; id
     const tab = window.open("about:blank", "_blank");
     const w = await save({ publish: true });
     if (!w) { tab?.close(); return; }
-    if (tab) tab.location.href = publicWidgetUrl(w.public_id); else window.location.href = publicWidgetUrl(w.public_id);
+    const url = `/w/${w.public_id}`;
+    if (tab) tab.location.href = new URL(url, window.location.origin).href; else window.location.href = url;
   };
   const onTogglePublish = async () => {
     if (!record) { const w = await save({ publish: true }); if (w) toast.show("Widget publicado"); return; }

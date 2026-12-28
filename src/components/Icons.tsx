@@ -16,3 +16,6 @@ export const IconGlobe = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><circ
 export const IconSparkle = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>;
 export const IconMenu = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>;
 export const IconPlus = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M12 5v14M5 12h14" /></svg>;
+export const IconWhatsapp = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M3.5 20.5l1.3-4.6A8.6 8.6 0 1 1 8.1 19z" /><path d="M9 8.2c-.6.6-.8 1.7.6 3.6s2.900 2.900 4 2.800c.7 0 1.600-.6 1.700-1.300l-1.900-1-.9.8c-.9-.4-1.600-1.100-2-2l.8-.9-1-1.900z" /></svg>;
+export const IconUp = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M6 14l6-6 6 6" /></svg>;
+export const IconDown = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M6 10l6 6 6-6" /></svg>;

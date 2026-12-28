@@ -43,6 +43,9 @@ for each row execute function public.bocetin_touch();
 
 -- Seguridad a nivel de fila: cada usuaria solo ve y modifica lo suyo.
 alter table public.widgets enable row level security;
+-- Los proyectos nuevos de Supabase no dan acceso automático a las tablas.
+grant select, insert, update, delete on public.widgets to authenticated;
+revoke all on public.widgets from anon;
 
 drop policy if exists "widgets_select_own" on public.widgets;
 create policy "widgets_select_own" on public.widgets for select

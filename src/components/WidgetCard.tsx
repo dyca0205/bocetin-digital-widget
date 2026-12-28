@@ -11,12 +11,11 @@ const FEATURES: Record<WidgetType, string[]> = {
   countdown: ["Se actualiza cada segundo", "10 estilos", "Zona horaria del evento"],
 };
 
-export default function WidgetCard({ type, index }: { type: WidgetType; index: number }) {
+export default function WidgetCard({ type }: { type: WidgetType }) {
   const cfg = { ...DEFAULTS[type], transparentBg: true };
   return (
     <article className="card group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1">
       <div className="relative h-[290px] bg-gradient-to-b from-rosa-100 to-white">
-        <span className="absolute left-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-palo shadow-sm">0{index + 1}</span>
         <FitBox mode="contain" maxScale={1} className="!h-full">
           <WidgetRenderer type={type} config={cfg} />
         </FitBox>
