@@ -15,6 +15,19 @@ function collectFonts(v: unknown, out: Set<string> = new Set()): Set<string> {
 
 export const dynamic = "force-dynamic";
 
+/** Widgets de demostración, disponibles aunque Supabase no esté configurado (para probar en Canva). */
+const DEMOS: Record<string, { type: "raspa" | "locket" | "countdown"; name: string }> = {
+  "demo-raspa": { type: "raspa", name: "Demo Raspa Raspa" },
+  "demo-locket": { type: "locket", name: "Demo Heart Locket" },
+  "demo-countdown": { type: "countdown", name: "Demo Countdown" },
+};
+
+async function loadWidget(id: string) {
+  const d = DEMOS[id];
+  if (d) return { public_id: id, type: d.type, name: d.name, config: { transparentBg: true }, updated_at: new Date().toISOString() };
+  return fetchPublishedWidget(id);
+}
+
 async function origin() {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   const h = await headers();
@@ -25,7 +38,7 @@ async function origin() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const w = await fetchPublishedWidget(id);
+  const w = await loadWidget(id);
   const base = await origin();
   const url = `${base}/w/${id}`;
   const title = w ? `${w.name} · ${WIDGET_LABELS[w.type]}` : "Widget · BOCETIN DIGITAL WIDGET";
@@ -44,8 +57,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function PublicWidgetPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!HAS_SUPABASE) return <LocalPublicWidget publicId={id} />;
-  const w = await fetchPublishedWidget(id);
+  if (!HAS_SUPABASE && !DEMOS[id]) return <LocalPublicWidget publicId={id} />;
+  const w = await loadWidget(id);
   if (!w || !isWidgetType(w.type)) {
     return (
       <div className="bocetin-embed flex h-screen items-center justify-center p-6 text-center font-serif text-lg text-borgona">

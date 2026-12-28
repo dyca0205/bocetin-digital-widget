@@ -3,6 +3,8 @@ import { fetchPublishedWidget } from "@/lib/publicFetch";
 import { embedSize, isWidgetType } from "@/widgets/registry";
 import { WIDGET_LABELS } from "@/lib/types";
 
+const DEMO_TYPES: Record<string, "raspa" | "locket" | "countdown"> = { "demo-raspa": "raspa", "demo-locket": "locket", "demo-countdown": "countdown" };
+
 const CORS = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -15,7 +17,8 @@ export async function GET(req: NextRequest) {
   if (format !== "json") return new NextResponse("Formato no soportado", { status: 501, headers: CORS });
   const m = /\/w\/([a-z0-9-]{8,64})\/?(?:[?#].*)?$/i.exec(url);
   if (!m) return NextResponse.json({ error: "URL no válida" }, { status: 404, headers: CORS });
-  const w = await fetchPublishedWidget(m[1]);
+  const demo = DEMO_TYPES[m[1]];
+  const w = demo ? { public_id: m[1], type: demo, name: "Demo", config: { transparentBg: true }, updated_at: "" } : await fetchPublishedWidget(m[1]);
   if (!w || !isWidgetType(w.type)) return NextResponse.json({ error: "No encontrado" }, { status: 404, headers: CORS });
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || req.nextUrl.origin;
