@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { KIND_LABELS, priceLabel, safeUrl, whatsappUrl } from "@/lib/site";
+import { KIND_LABELS, isCourse, priceLabel, safeUrl, whatsappUrl } from "@/lib/site";
 import ProductCard from "./ProductCard";
 import { useSite } from "./SiteProvider";
 
@@ -21,10 +21,11 @@ export default function ProductView({ id }: { id: string }) {
   const order = whatsappUrl(s.whatsapp, `Hola Bocetin Digital, quiero comprar: ${p.name}.`);
   const receipt = whatsappUrl(s.whatsapp, `Hola Bocetin Digital, pagué con Yape: ${p.name}. Te envío mi comprobante.`);
   const direct = Boolean(hotmart || paypal);
-  const others = products.filter((x) => x.id !== p.id).slice(0, 4);
+  const course = isCourse(p);
+  const others = products.filter((x) => x.id !== p.id && isCourse(x) === course).slice(0, 4);
   return (
     <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12">
-      <Link href="/productos" className="text-sm underline underline-offset-4">Todos los productos</Link>
+      <Link href={course ? "/cursos" : "/productos"} className="text-sm underline underline-offset-4">{course ? "Todos los cursos" : "Todos los productos"}</Link>
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="aspect-square overflow-hidden rounded-[2rem] bg-rosa-100 shadow-soft">
           {p.image_url && <img src={p.image_url} alt={p.name} width={800} height={800} className="h-full w-full object-cover" />}
@@ -35,7 +36,7 @@ export default function ProductView({ id }: { id: string }) {
           <p className="mt-5 text-lg leading-relaxed">{p.summary}</p>
           {p.includes.length > 0 && (
             <>
-              <h2 className="mt-6 font-medium">Incluye</h2>
+              <h2 className="mt-6 font-medium">{course ? "Qué aprenderás" : "Incluye"}</h2>
               <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed marker:text-marca">{p.includes.map((x) => <li key={x}>{x}</li>)}</ul>
             </>
           )}
@@ -61,7 +62,7 @@ export default function ProductView({ id }: { id: string }) {
             ) : (
               <p className="mt-5 text-sm">Aceptamos Yape, PayPal y Hotmart.</p>
             )}
-            <p className="mt-4 text-sm">Producto digital: no se envía nada físico. Lee las <Link href="/condiciones" className="underline underline-offset-4">condiciones de uso</Link>.</p>
+            <p className="mt-4 text-sm">{course ? "Curso en línea." : "Producto digital: no se envía nada físico."} Lee las <Link href="/condiciones" className="underline underline-offset-4">condiciones de uso</Link>.</p>
           </div>
         </div>
       </div>

@@ -18,9 +18,8 @@
 }
 
 html, body { min-height: 100%; }
-html { scroll-behavior: smooth; }
 :focus-visible { outline: 2px solid #85516A; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 body { background: #FEF6F9; color: #85516A; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .font-serif { font-variant-numeric: lining-nums; }
 

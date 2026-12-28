@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { KIND_LABELS, safeUrl, slugify, type Product, type ProductKind } from "@/lib/site";
+import { KIND_LABELS, isCourse, safeUrl, slugify, type Product, type ProductKind } from "@/lib/site";
 import type { SiteStore } from "@/lib/siteStore";
 import DeliveryPanel from "./DeliveryPanel";
 import { Field, ImageField } from "./fields";
@@ -48,7 +48,7 @@ export default function ProductForm({ product, taken, store, notify, onDone, onC
       });
       // Sin haber leído la entrega actual no se escribe, para no borrarla.
       if (ready && (!isNew || link.trim() || notes.trim())) await store.saveDelivery(id, { link: safeUrl(link), notes: notes.trim() });
-      notify("Producto guardado");
+      notify(isCourse(p) ? "Curso guardado" : "Producto guardado");
       await onDone();
     } catch (er: any) { notify(er.message, "error"); setBusy(false); }
   };
@@ -56,7 +56,7 @@ export default function ProductForm({ product, taken, store, notify, onDone, onC
   return (
     <form onSubmit={submit} className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-serif text-3xl font-semibold">{isNew ? "Producto nuevo" : p.name || "Editar producto"}</h2>
+        <h2 className="font-serif text-3xl font-semibold">{isNew ? (isCourse(product) ? "Curso nuevo" : "Producto nuevo") : p.name || "Editar producto"}</h2>
         <button type="button" className="btn-ghost" onClick={onCancel}>Volver sin guardar</button>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -71,7 +71,7 @@ export default function ProductForm({ product, taken, store, notify, onDone, onC
           </div>
           <ImageField label="Foto" value={p.image_url} onChange={(u) => set("image_url", u)} upload={(f) => store.uploadImage(f)} onError={(m) => notify(m, "error")} />
           <Field label="Descripción" rows={3} value={p.summary} onChange={(v) => set("summary", v.slice(0, 600))} />
-          <Field label="Qué incluye" rows={6} hint="Escribe una cosa por línea." value={includes} onChange={setIncludes} />
+          <Field label={isCourse(p) ? "Qué aprenderán" : "Qué incluye"} rows={6} hint="Escribe una cosa por línea." value={includes} onChange={setIncludes} />
           <Field label="Enlace de un video de muestra" placeholder="https://" value={p.video_url} onChange={(v) => set("video_url", v)} />
         </section>
         <div className="space-y-6">
@@ -88,12 +88,12 @@ export default function ProductForm({ product, taken, store, notify, onDone, onC
             <h3 className="font-serif text-2xl font-semibold">Entrega (solo la ves tú)</h3>
             <Field label="Enlace de la plantilla, Drive o clase" placeholder="https://" value={link} onChange={setLink} />
             <Field label="Mensaje o notas para la entrega" rows={3} value={notes} onChange={(v) => setNotes(v.slice(0, 4000))} />
-            {isNew ? <p className="text-sm">Guarda el producto y vuelve a abrirlo para subir sus archivos.</p> : <DeliveryPanel id={p.id} store={store} notify={notify} />}
+            {isNew ? <p className="text-sm">Guarda primero y vuelve a abrirlo para subir sus archivos.</p> : <DeliveryPanel id={p.id} store={store} notify={notify} />}
           </section>
         </div>
       </div>
       <div className="sticky bottom-0 -mx-6 flex flex-wrap items-center gap-4 border-t border-rosa-200 bg-white px-6 py-4">
-        <button className="btn-primary !px-8" disabled={busy}>{busy ? "Guardando…" : "Guardar producto"}</button>
+        <button className="btn-primary !px-8" disabled={busy}>{busy ? "Guardando…" : isCourse(p) ? "Guardar curso" : "Guardar producto"}</button>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5 accent-borgona" checked={p.is_published} onChange={(e) => set("is_published", e.target.checked)} /> Mostrar en la página</label>
       </div>
     </form>

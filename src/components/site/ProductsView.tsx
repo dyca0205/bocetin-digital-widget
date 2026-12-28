@@ -1,13 +1,14 @@
 "use client";
 import { useMemo, useState } from "react";
-import { KIND_LABELS, type ProductKind } from "@/lib/site";
+import { KIND_LABELS, isCourse, type ProductKind } from "@/lib/site";
 import ProductCard from "./ProductCard";
 import { useSite } from "./SiteProvider";
 
 const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export default function ProductsView() {
-  const { products } = useSite();
+  const { products: all } = useSite();
+  const products = useMemo(() => all.filter((p) => !isCourse(p)), [all]);
   const [q, setQ] = useState("");
   const [kind, setKind] = useState<ProductKind | "">("");
   const kinds = (Object.keys(KIND_LABELS) as ProductKind[]).filter((k) => products.some((p) => p.kind === k));

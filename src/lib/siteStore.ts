@@ -23,6 +23,8 @@ export interface SiteStore {
   removeProduct(id: string): Promise<void>;
   reorder(ids: string[]): Promise<void>;
   uploadImage(file: File): Promise<string>;
+  widgetPasswordIsSet(): Promise<boolean>;
+  setWidgetPassword(password: string): Promise<void>;
   getDelivery(id: string): Promise<Delivery>;
   saveDelivery(id: string, d: Delivery): Promise<void>;
   listFiles(id: string): Promise<DeliveryFile[]>;
@@ -90,6 +92,14 @@ class SupabaseSiteStore implements SiteStore {
     check((await this.sb.storage.from(IMAGES).upload(path, blob, { contentType: blob.type })).error);
     return this.sb.storage.from(IMAGES).getPublicUrl(path).data.publicUrl;
   }
+  async widgetPasswordIsSet() {
+    const { data, error } = await this.sb.rpc("widget_password_is_set");
+    check(error);
+    return data === true;
+  }
+  async setWidgetPassword(password: string) {
+    check((await this.sb.rpc("set_widget_password", { p_password: password })).error);
+  }
   async getDelivery(id: string) {
     const { data, error } = await this.sb.from("product_delivery").select("link, notes").eq("product_id", id).maybeSingle();
     check(error);
@@ -149,6 +159,8 @@ class LocalSiteStore implements SiteStore {
   async uploadImage(file: File) { return blobToDataUrl(await prepareImage(file, 700)); }
   async getDelivery(id: string) { return this.read().delivery[id] || { link: "", notes: "" }; }
   async saveDelivery(id: string, d: Delivery) { this.write({ delivery: { ...this.read().delivery, [id]: d } }); }
+  async widgetPasswordIsSet() { return false; }
+  async setWidgetPassword() { throw new Error("Para poner la contraseña primero hay que conectar Supabase."); }
   async listFiles() { return []; }
   async uploadFile() { throw new Error("Para guardar archivos primero hay que conectar Supabase."); }
   async removeFile() {}

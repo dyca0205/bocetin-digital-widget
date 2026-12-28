@@ -16,6 +16,8 @@ Sin variables de Supabase la app funciona en **modo local** (todo se guarda en e
 src/app/(site)/        Inicio, Todos los widgets, Mis widgets, Ayuda para Canva, Entrar, Editor
 src/app/(site)/productos  Tienda y ficha de cada producto
 src/app/(site)/admin      Panel: productos, precios, enlaces de pago, archivos, textos y contacto
+src/app/(site)/cursos     Cursos (productos de tipo "clase")
+src/proxy.ts              Contraseña para crear y editar widgets (/w/… y /api/oembed quedan abiertos)
 src/lib/site.ts           Catálogo y textos iniciales
 src/lib/siteStore.ts      Datos del panel (Supabase o modo local)
 supabase/sitio.sql        Productos, textos, archivos privados y permisos de administración

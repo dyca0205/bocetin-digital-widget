@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
 import WidgetCard from "@/components/WidgetCard";
-import { safeUrl, whatsappUrl } from "@/lib/site";
+import { isCourse, safeUrl, whatsappUrl } from "@/lib/site";
 import { WIDGET_TYPES } from "@/widgets/registry";
 import ProductCard from "./ProductCard";
 import { useSite } from "./SiteProvider";
 
 export default function HomeView() {
-  const { settings: s, products } = useSite();
+  const { settings: s, products: all } = useSite();
+  const products = all.filter((p) => !isCourse(p));
+  const courses = all.filter(isCourse);
   const covers = products.filter((p) => p.image_url).slice(0, 3);
   const wa = whatsappUrl(s.whatsapp, "Hola Bocetin Digital, quiero más información.");
   const tiktok = safeUrl(s.tiktok_url);
@@ -46,6 +48,16 @@ export default function HomeView() {
         </section>
       )}
 
+      {courses.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 pb-16 sm:pb-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Cursos</h2>
+            {courses.length > 4 && <Link href="/cursos" className="font-medium underline underline-offset-4">Ver los {courses.length} cursos</Link>}
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">{courses.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        </section>
+      )}
+
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Cómo comprar</h2>
@@ -66,7 +78,7 @@ export default function HomeView() {
 
       <section className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
         <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Widgets para tus invitaciones</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-borgona/85">Raspa, abre y cuenta los días: pruébalos aquí mismo y personaliza el tuyo con tus fechas, colores y fotos.</p>
+        <p className="mt-3 max-w-2xl leading-relaxed text-borgona/85">Raspa, abre y cuenta los días: pruébalos aquí mismo. Con tu contraseña personalizas el tuyo con tus fechas, colores y fotos.</p>
         <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {WIDGET_TYPES.map((t) => <WidgetCard key={t} type={t} />)}
         </div>

@@ -4,7 +4,7 @@ export type ProductKind = "plantilla" | "pdf" | "clase";
 export const KIND_LABELS: Record<ProductKind, string> = {
   plantilla: "Plantilla de Canva",
   pdf: "PDF",
-  clase: "Clase o videotutorial",
+  clase: "Curso",
 };
 
 export interface Product {
@@ -23,6 +23,9 @@ export interface Product {
   is_published: boolean;
   position: number;
 }
+
+/** Los cursos se guardan igual que los productos, pero se muestran en su propia sección. */
+export const isCourse = (p: Product) => p.kind === "clase";
 
 export interface SiteSettings {
   hero_title: string;

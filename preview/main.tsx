@@ -6,6 +6,7 @@ import SiteShell from "../src/components/site/SiteShell";
 import HomePage from "../src/components/site/HomeView";
 import ProductsView from "../src/components/site/ProductsView";
 import ProductView from "../src/components/site/ProductView";
+import CoursesView from "../src/components/site/CoursesView";
 import TermsView from "../src/components/site/TermsView";
 import AdminView from "../src/components/admin/AdminView";
 import { DEFAULT_SITE } from "../src/lib/site";
@@ -32,6 +33,7 @@ function App() {
   const page =
     product ? <ProductView id={product[1]} /> :
     path === "/productos" ? <ProductsView /> :
+    path === "/cursos" ? <CoursesView /> :
     path === "/condiciones" ? <TermsView /> :
     path === "/admin" ? <AdminView /> :
     path === "/widgets" ? <AllWidgetsPage /> :

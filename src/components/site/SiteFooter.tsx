@@ -21,6 +21,7 @@ export default function SiteFooter() {
         </div>
         <nav aria-label="Pie de página" className="flex flex-col items-start gap-2.5">
           <Link href="/productos" className="hover:underline">Productos digitales</Link>
+          <Link href="/cursos" className="hover:underline">Cursos</Link>
           <Link href="/widgets" className="hover:underline">Widgets para Canva</Link>
           <Link href="/ayuda-canva" className="hover:underline">Ayuda para Canva</Link>
           <Link href="/condiciones" className="hover:underline">Condiciones de uso</Link>

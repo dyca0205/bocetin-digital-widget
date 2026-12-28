@@ -5,13 +5,14 @@ import { useAuth } from "@/components/AuthProvider";
 import { IconDown, IconUp } from "@/components/Icons";
 import { useSite } from "@/components/site/SiteProvider";
 import { useToast } from "@/components/Toast";
-import { priceLabel, type Product, type SiteData } from "@/lib/site";
+import { isCourse, priceLabel, type Product, type SiteData } from "@/lib/site";
 import { getSiteStore } from "@/lib/siteStore";
 import ProductForm from "./ProductForm";
 import SettingsForm from "./SettingsForm";
+import WidgetPasswordForm from "./WidgetPasswordForm";
 
-const TABS = [["productos", "Productos"], ["textos", "Textos"], ["pagos", "Pagos y contacto"]] as const;
-const blank = (position: number): Product => ({ id: "", name: "", kind: "plantilla", summary: "", includes: [], image_url: "", video_url: "", price_pen: null, price_usd: null, hotmart_url: "", paypal_url: "", is_published: true, position });
+const TABS = [["productos", "Productos"], ["cursos", "Cursos"], ["textos", "Textos"], ["pagos", "Pagos y contacto"], ["widgets", "Contraseña de widgets"]] as const;
+const blank = (position: number, kind: Product["kind"]): Product => ({ id: "", name: "", kind, summary: "", includes: [], image_url: "", video_url: "", price_pen: null, price_usd: null, hotmart_url: "", paypal_url: "", is_published: true, position });
 
 export default function AdminView() {
   const { user, loading } = useAuth();
@@ -52,10 +53,13 @@ export default function AdminView() {
     setBusy(true);
     try { await fn(); show(ok); await load(); } catch (e: any) { show(e.message, "error"); } finally { setBusy(false); }
   };
-  const products = data?.products ?? [];
+  const all = data?.products ?? [];
+  const courses = tab === "cursos";
+  const products = all.filter((p) => isCourse(p) === courses);
   const move = (i: number, d: number) => {
-    const ids = products.map((p) => p.id);
-    [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
+    const ids = all.map((p) => p.id);
+    const a = ids.indexOf(products[i].id), b = ids.indexOf(products[i + d].id);
+    [ids[a], ids[b]] = [ids[b], ids[a]];
     void run(() => store.reorder(ids), "Orden actualizado");
   };
 
@@ -65,7 +69,7 @@ export default function AdminView() {
         <p className="mb-6 rounded-2xl bg-rosa-100 px-5 py-4">Versión de prueba: lo que cambies aquí se guarda solo en este navegador y nadie más lo ve. Al conectar Supabase, el panel pedirá tu cuenta y los cambios se verán en la página.</p>
       )}
       {editing ? (
-        <ProductForm key={editing.id || "nuevo"} product={editing} taken={products.map((p) => p.id)} store={store} notify={show}
+        <ProductForm key={editing.id || "nuevo"} product={editing} taken={all.map((p) => p.id)} store={store} notify={show}
           onCancel={() => setEditing(null)} onDone={async () => { await load(); setEditing(null); window.scrollTo(0, 0); }} />
       ) : (
         <>
@@ -75,12 +79,15 @@ export default function AdminView() {
               <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)} className={`-mb-px whitespace-nowrap border-b-2 px-4 py-3 ${tab === k ? "border-borgona font-medium" : "border-transparent hover:border-rosa-200"}`}>{l}</button>
             ))}
           </div>
-          {!data ? <p>Cargando…</p> : tab !== "productos" ? (
+          {!data ? <p>Cargando…</p> : tab === "widgets" ? (
+            <WidgetPasswordForm store={store} notify={show} />
+          ) : tab === "textos" || tab === "pagos" ? (
             <SettingsForm key={tab} section={tab} settings={data.settings} store={store} notify={show} onSaved={load} />
           ) : (
             <>
-              <button className="btn-primary mb-5" onClick={() => { setEditing(blank(products.reduce((m, p) => Math.max(m, p.position + 1), 0))); window.scrollTo(0, 0); }}>Agregar producto</button>
-              <ul className="divide-y divide-rosa-200/70 overflow-hidden rounded-3xl bg-white shadow-soft">
+              <button className="btn-primary mb-5" onClick={() => { setEditing(blank(all.reduce((m, p) => Math.max(m, p.position + 1), 0), courses ? "clase" : "plantilla")); window.scrollTo(0, 0); }}>{courses ? "Agregar curso" : "Agregar producto"}</button>
+              {products.length === 0 && <p className="rounded-3xl bg-white p-8 shadow-soft">{courses ? "Todavía no hay cursos. Agrega el primero con su foto, precio y enlace." : "Todavía no hay productos."}</p>}
+              {products.length > 0 && <ul className="divide-y divide-rosa-200/70 overflow-hidden rounded-3xl bg-white shadow-soft">
                 {products.map((p, i) => (
                   <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-3 sm:px-5">
                     <span className="flex flex-col">
@@ -104,7 +111,7 @@ export default function AdminView() {
                     </span>
                   </li>
                 ))}
-              </ul>
+              </ul>}
             </>
           )}
         </>
