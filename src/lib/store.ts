@@ -184,3 +184,9 @@ export function getStore(): WidgetStore {
   if (!instance) instance = HAS_SUPABASE ? new SupabaseStore() : new LocalStore();
   return instance;
 }
+
+/** Cliente de Supabase compartido con la sesión iniciada (null en modo local). */
+export function getSupabase(): SupabaseClient | null {
+  const s = getStore();
+  return s instanceof SupabaseStore ? s.sb : null;
+}

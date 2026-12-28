@@ -12,7 +12,7 @@ export default function AllWidgetsPage() {
         <p className="mx-auto mt-3 max-w-lg text-borgona/70">Elige un widget y pulsa PERSONALIZAR para crear tu propia versión. Puedes interactuar con las vistas previas.</p>
       </header>
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {WIDGET_TYPES.map((t, i) => <WidgetCard key={t} type={t} index={i} />)}
+        {WIDGET_TYPES.map((t) => <WidgetCard key={t} type={t} />)}
       </div>
     </div>
   );

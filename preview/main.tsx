@@ -2,8 +2,13 @@ import { createRoot } from "react-dom/client";
 import { useSyncExternalStore } from "react";
 import "../src/app/globals.css";
 import { routerStore } from "./shims/router";
-import SiteLayout from "../src/app/(site)/layout";
-import HomePage from "../src/app/(site)/page";
+import SiteShell from "../src/components/site/SiteShell";
+import HomePage from "../src/components/site/HomeView";
+import ProductsView from "../src/components/site/ProductsView";
+import ProductView from "../src/components/site/ProductView";
+import TermsView from "../src/components/site/TermsView";
+import AdminView from "../src/components/admin/AdminView";
+import { DEFAULT_SITE } from "../src/lib/site";
 import AllWidgetsPage from "../src/app/(site)/widgets/page";
 import MyWidgetsPage from "../src/app/(site)/mis-widgets/page";
 import CanvaHelpPage from "../src/app/(site)/ayuda-canva/page";
@@ -23,7 +28,12 @@ function App() {
       </div>
     );
   }
+  const product = /^\/productos\/([a-z0-9-]+)$/.exec(path);
   const page =
+    product ? <ProductView id={product[1]} /> :
+    path === "/productos" ? <ProductsView /> :
+    path === "/condiciones" ? <TermsView /> :
+    path === "/admin" ? <AdminView /> :
     path === "/widgets" ? <AllWidgetsPage /> :
     path === "/mis-widgets" ? <MyWidgetsPage /> :
     path === "/ayuda-canva" ? <CanvaHelpPage /> :
@@ -31,12 +41,12 @@ function App() {
     path === "/entrar" ? <LoginPage /> :
     <HomePage />;
   return (
-    <SiteLayout>
+    <SiteShell initial={DEFAULT_SITE}>
       <div className="fixed bottom-3 left-3 z-50 max-w-xs rounded-2xl bg-borgona/95 px-4 py-2 text-[11px] leading-snug text-white shadow-card">
         Vista previa en vivo · los widgets se guardan en este navegador. Los enlaces públicos para Canva se activan al desplegar en Vercel.
       </div>
       {page}
-    </SiteLayout>
+    </SiteShell>
   );
 }
 

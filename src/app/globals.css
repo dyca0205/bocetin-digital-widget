@@ -6,6 +6,7 @@
   --color-empolvado: #EBC6D3;
   --color-palo: #C889A0;
   --color-borgona: #85516A;
+  --color-marca: #FF9DB5;
   --color-rosa-50: #FEF6F9;
   --color-rosa-100: #FCE8EF;
   --color-rosa-200: #EBC6D3;
@@ -17,7 +18,11 @@
 }
 
 html, body { min-height: 100%; }
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid #85516A; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 body { background: #FEF6F9; color: #85516A; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.font-serif { font-variant-numeric: lining-nums; }
 
 @layer components {
 .btn-primary {
@@ -28,6 +33,9 @@ body { background: #FEF6F9; color: #85516A; font-family: var(--font-sans); -webk
 }
 .btn-ghost {
   @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm text-borgona/80 transition hover:bg-rosa-100 hover:text-borgona disabled:opacity-40;
+}
+.campo {
+  @apply rounded-xl border border-rosa-200 bg-white px-3.5 py-2.5 text-base text-borgona outline-none placeholder:text-borgona/60 focus:border-borgona;
 }
 .card {
   @apply rounded-3xl border border-white bg-white shadow-card;

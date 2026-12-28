@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "BOCETIN DIGITAL WIDGET", template: "%s · BOCETIN DIGITAL WIDGET" },
-  description: "Widgets interactivos para invitaciones digitales en Canva: Raspa Raspa, Heart Locket y Countdown.",
+  title: { default: "Bocetin Digital", template: "%s · Bocetin Digital" },
+  description: "Plantillas, moldes e invitaciones editables en Canva para eventos y emprendimientos, y widgets interactivos para tus invitaciones.",
   icons: { icon: "/favicon.svg" },
 };
 
