@@ -25,7 +25,12 @@ function checkSupabaseEnv() {
 }
 checkSupabaseEnv();
 
+// Las vistas previas de Vercel piden iniciar sesión: los enlaces que se copian para Canva
+// deben usar siempre la dirección publicada.
+const publicHost = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_PROJECT_PRODUCTION_URL : "";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_WIDGETS_ORIGIN: publicHost ? `https://${publicHost}` : "" },
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {

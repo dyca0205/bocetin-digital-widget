@@ -9,8 +9,9 @@ export function siteOrigin(): string {
   return "";
 }
 
+/** Enlace para compartir o pegar en Canva: siempre en la dirección publicada. */
 export function publicWidgetUrl(publicId: string): string {
-  return `${siteOrigin()}/w/${publicId}`;
+  return `${process.env.NEXT_PUBLIC_WIDGETS_ORIGIN || siteOrigin()}/w/${publicId}`;
 }
 
 /** true solo en la vista previa compilada como página única (sin servidor). */
